@@ -8,10 +8,14 @@
   <meta name="theme-color" content="#0019b8">
   <meta property="og:title" content="Nayun's Persona">
   <meta property="og:description" content="Newbie AMV maker and junior stock market analyst.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n4yun4.github.io/Fortofolio/">
+  <meta property="og:image" content="https://n4yun4.github.io/Fortofolio/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="assets/fonts/anton-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/app.js?v=2" defer></script>
 </head>
 <body>
 
@@ -32,17 +36,23 @@
     <!-- Main menu -->
     <section class="view home" data-route="">
       <h1 class="title"><span>Nayun's</span> <span>persona</span></h1>
+      <p class="role-line">Newbie AMV maker &amp; junior stock market analyst</p>
       <nav class="menu" aria-label="Main menu">
         <a class="item" href="#/about"><span>ABOUT ME</span></a>
         <a class="item" href="#/socials"><span>SOCIALS</span></a>
         <a class="item" href="https://discord.gg/WDmrMjdu3A" target="_blank" rel="noopener"><span>DISCORD SERVER</span></a>
       </nav>
+      <!-- Today's date and the real moon phase, filled in by app.js -->
+      <p class="moon" id="moon" hidden>
+        <svg viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true"><circle r="1"/><path/></svg>
+        <span><b id="moon-date"></b><span id="moon-text"></span></span>
+      </p>
     </section>
 
     <!-- About: list -->
     <section class="view list" data-route="about" data-up="#/" hidden>
       <a class="chip back" href="#/">Back</a>
-      <h1 class="sr">About me</h1>
+      <h1 class="title">About me</h1>
       <nav class="bars" aria-label="About me">
         <a class="item bar" href="#/about/identity"><span class="bar-in">
           <b class="role">NAYUN</b><img src="assets/char1.webp" width="400" height="240" alt=""><span class="label">WHO I AM</span>
@@ -60,11 +70,13 @@
     <section class="view detail" data-route="about/identity" data-up="#/about" hidden>
       <a class="chip back" href="#/about">Back</a>
       <img class="portrait" src="assets/portrait1.webp" width="960" height="1582" loading="lazy" alt="">
+      <h1 class="title">Who I am</h1>
       <div class="panel">
-        <h1>WHO I AM</h1>
         <div class="text">
-          <p>Name: Nayun</p>
-          <p>Role: Newbie AMV Maker &amp; Junior Stock Market Analyst</p>
+          <dl>
+            <dt>Name</dt><dd class="big">Nayun</dd>
+            <dt>Role</dt><dd>Newbie AMV Maker &amp; Junior Stock Market Analyst</dd>
+          </dl>
           <blockquote>Risk comes from not knowing what you are doing. <cite>Warren Buffett</cite></blockquote>
         </div>
         <p class="tagline">low cortisol people 🍃</p>
@@ -74,12 +86,12 @@
     <section class="view detail" data-route="about/skills" data-up="#/about" hidden>
       <a class="chip back" href="#/about">Back</a>
       <img class="portrait" src="assets/portrait2.webp" width="960" height="1611" loading="lazy" alt="">
+      <h1 class="title">What I do</h1>
       <div class="panel">
-        <h1>WHAT I DO</h1>
         <div class="text">
-          <p>Specializes in AMV editing with After Effects.</p>
-          <p>Tracks stock market trends and technical analysis daily.</p>
-          <p>Just an ordinary human who likes playing games.</p>
+          <p>Specializes in <strong>AMV editing with After Effects</strong>.</p>
+          <p>Tracks <strong>stock market trends and technical analysis</strong> daily.</p>
+          <p>Just an ordinary human who likes <strong>playing games</strong>.</p>
         </div>
         <p class="tagline">creative × analytical</p>
       </div>
@@ -88,12 +100,12 @@
     <section class="view detail" data-route="about/story" data-up="#/about" hidden>
       <a class="chip back" href="#/about">Back</a>
       <img class="portrait" src="assets/portrait3.webp" width="960" height="1592" loading="lazy" alt="">
+      <h1 class="title">My story</h1>
       <div class="panel">
-        <h1>MY STORY</h1>
         <div class="text">
-          <p>Just someone who loves editing photos and videos since childhood.</p>
-          <p>Stock analysis: reading charts and fundamental stock like reading a story.</p>
-          <blockquote>Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1. <cite>Warren Buffett</cite></blockquote>
+          <p>Just someone who loves <strong>editing photos and videos</strong> since childhood.</p>
+          <p><strong>Stock analysis</strong>: reading charts and fundamental stock like reading a story.</p>
+          <blockquote>Rule No.&nbsp;1: Never lose money. Rule No.&nbsp;2: Never forget rule No.&nbsp;1. <cite>Warren Buffett</cite></blockquote>
         </div>
         <p class="tagline">always learning, always improving, always chill.</p>
       </div>
@@ -102,7 +114,7 @@
     <!-- Socials -->
     <section class="view list" data-route="socials" data-up="#/" hidden>
       <a class="chip back" href="#/">Back</a>
-      <h1 class="sr">Socials</h1>
+      <h1 class="title">Socials</h1>
       <nav class="bars" aria-label="Socials">
         <a class="item bar" href="https://www.tiktok.com/@nayun_code" target="_blank" rel="noopener" style="--accent:#00f2ea"><span class="bar-in">
           <b class="role">TIKTOK</b><img src="assets/char1.webp" width="400" height="240" alt=""><span class="label">TIKTOK <small>@nayun_code</small></span>
@@ -110,15 +122,19 @@
         <a class="item bar" href="https://www.instagram.com/_nayan_471" target="_blank" rel="noopener" style="--accent:#ff4f8b"><span class="bar-in">
           <b class="role">IG</b><img src="assets/char2.webp" width="400" height="240" alt=""><span class="label">INSTAGRAM <small>@_nayan_471</small></span>
         </span></a>
+        <a class="item bar" href="https://discord.gg/WDmrMjdu3A" target="_blank" rel="noopener" style="--accent:#98a2ff"><span class="bar-in">
+          <b class="role">DC</b><img src="assets/char3.webp" width="400" height="240" alt=""><span class="label">DISCORD <small>Join the server</small></span>
+        </span></a>
       </nav>
     </section>
   </main>
 
-  <!-- Previous / next, shown only on the About details -->
-  <div class="pager" id="pager" hidden>
-    <button class="chip" type="button" data-step="-1">Prev</button>
-    <button class="chip" type="button" data-step="1">Next</button>
-  </div>
+  <!-- Tabs, shown only on the About details -->
+  <nav class="tabs" id="tabs" aria-label="About sections" hidden>
+    <a href="#/about/identity">Nayun</a>
+    <a href="#/about/skills">Skill</a>
+    <a href="#/about/story">Story</a>
+  </nav>
 
   <!-- Keyboard hints, shown only on devices with a mouse -->
   <p class="hints" aria-hidden="true"><kbd>↑↓</kbd> Select <kbd>↵</kbd> Open <kbd>Esc</kbd> Back</p>
