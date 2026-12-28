@@ -17,14 +17,16 @@ function select(item) {
 function show(view, moveFocus) {
   current = view;
   views.forEach((v) => { v.hidden = v !== view; });
-  $('pager').hidden = !details.includes(view.dataset.route);
+  $('shoulder').hidden = !details.includes(view.dataset.route);
+  $('back').hidden = !view.dataset.up;
+  if (view.dataset.up) $('back').href = view.dataset.up;
   scrollTo(0, 0);
   if (view.dataset.route.startsWith('about')) {
     document.querySelectorAll('.portrait').forEach((img) => { img.loading = 'eager'; });
   }
   const item = view.querySelector('.item.active') || view.querySelector('.item');
   if (item) select(item);
-  if (moveFocus) (item || view.querySelector('.back')).focus({ preventScroll: true });
+  if (moveFocus) (item || $('back')).focus({ preventScroll: true });
 }
 
 let swap;
@@ -36,6 +38,7 @@ function navigate() {
   if (calm.matches || step) return show(next, !step);
   const wipe = $('wipe');
   wipe.classList.remove('run');
+  wipe.classList.toggle('drop', next.dataset.route === 'socials');
   void wipe.offsetWidth; // restart the animation
   wipe.classList.add('run');
   swap = setTimeout(show, 260, next, true);
@@ -52,13 +55,13 @@ for (const type of ['pointerover', 'focusin']) {
   });
 }
 
-// Previous / next replaces the URL, so the phone's back button closes the detail in one press.
+// LB / RB, arrow keys and swipes replace the URL, so the phone's back button closes the detail in one press.
 function step(by) {
   const i = details.indexOf(current.dataset.route);
   if (i >= 0) location.replace('#/' + details[(i + by + details.length) % details.length]);
 }
-$('pager').addEventListener('click', (e) => {
-  const button = e.target.closest('[data-step]');
+$('shoulder').addEventListener('click', (e) => {
+  const button = e.target.closest('button');
   if (button) step(Number(button.dataset.step));
 });
 
@@ -67,6 +70,8 @@ addEventListener('keydown', (e) => {
   const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
   if (e.key === 'Escape' || e.key === 'Backspace') {
     if (current.dataset.up) location.hash = current.dataset.up;
+  } else if (e.key === 'm' || e.key === 'M') {
+    sound.click();
   } else if (by && details.includes(current.dataset.route)) {
     e.preventDefault();
     step(by);
@@ -127,7 +132,7 @@ const firstGesture = (e) => {
   removeEventListener('keydown', firstGesture);
   if (bg.paused) playVideo();
   const leaving = e.target.closest?.('a[target=_blank]');
-  if (!sound.contains(e.target) && !leaving && memory.get() !== 'off') setMusic(true);
+  if (!sound.contains(e.target) && !/^m$/i.test(e.key || '') && !leaving && memory.get() !== 'off') setMusic(true);
 };
 addEventListener('click', firstGesture);
 addEventListener('keydown', firstGesture);
