@@ -17,18 +17,16 @@ function select(item) {
 function show(view, moveFocus) {
   current = view;
   views.forEach((v) => { v.hidden = v !== view; });
-  $('tabs').hidden = !details.includes(view.dataset.route);
-  for (const tab of $('tabs').children) {
-    if (tab.hash === '#/' + view.dataset.route) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
-  }
+  $('shoulder').hidden = !details.includes(view.dataset.route);
+  $('back').hidden = !view.dataset.up;
+  if (view.dataset.up) $('back').href = view.dataset.up;
   scrollTo(0, 0);
   if (view.dataset.route.startsWith('about')) {
     document.querySelectorAll('.portrait').forEach((img) => { img.loading = 'eager'; });
   }
   const item = view.querySelector('.item.active') || view.querySelector('.item');
   if (item) select(item);
-  if (moveFocus) (item || view.querySelector('.back')).focus({ preventScroll: true });
+  if (moveFocus) (item || $('back')).focus({ preventScroll: true });
 }
 
 let swap;
@@ -40,6 +38,7 @@ function navigate() {
   if (calm.matches || step) return show(next, !step);
   const wipe = $('wipe');
   wipe.classList.remove('run');
+  wipe.classList.toggle('drop', next.dataset.route === 'socials');
   void wipe.offsetWidth; // restart the animation
   wipe.classList.add('run');
   swap = setTimeout(show, 260, next, true);
@@ -56,16 +55,14 @@ for (const type of ['pointerover', 'focusin']) {
   });
 }
 
-// Tabs, arrow keys and swipes replace the URL, so the phone's back button closes the detail in one press.
+// LB / RB, arrow keys and swipes replace the URL, so the phone's back button closes the detail in one press.
 function step(by) {
   const i = details.indexOf(current.dataset.route);
   if (i >= 0) location.replace('#/' + details[(i + by + details.length) % details.length]);
 }
-$('tabs').addEventListener('click', (e) => {
-  const tab = e.target.closest('a');
-  if (!tab || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  location.replace(tab.hash);
+$('shoulder').addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (button) step(Number(button.dataset.step));
 });
 
 addEventListener('keydown', (e) => {
@@ -73,6 +70,8 @@ addEventListener('keydown', (e) => {
   const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
   if (e.key === 'Escape' || e.key === 'Backspace') {
     if (current.dataset.up) location.hash = current.dataset.up;
+  } else if (e.key === 'm' || e.key === 'M') {
+    sound.click();
   } else if (by && details.includes(current.dataset.route)) {
     e.preventDefault();
     step(by);
@@ -94,40 +93,6 @@ addEventListener('touchend', (e) => {
   start = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) step(dx < 0 ? 1 : -1);
 }, { passive: true });
-
-/* ---------- Moon calendar: real phase, from Meeus' full moon formula (main terms) ---------- */
-const DAY = 864e5;
-function fullMoon(n) {
-  const k = n + 0.5;
-  const sin = (deg) => Math.sin((deg * Math.PI) / 180);
-  const m = 2.5534 + 29.1053567 * k;
-  const mm = 201.5643 + 385.81693528 * k;
-  const f = 160.7108 + 390.67050284 * k;
-  const jd = 2451550.09766 + 29.530588861 * k
-    - 0.40614 * sin(mm) + 0.17302 * sin(m) + 0.01614 * sin(2 * mm) + 0.01043 * sin(2 * f);
-  return (jd - 2440587.5) * DAY;
-}
-
-function drawMoon(now = new Date()) {
-  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
-  let n = Math.floor((now - Date.UTC(2000, 0, 6)) / DAY / 29.530588861) - 1;
-  while (midnight(fullMoon(n)) < midnight(now)) n += 1;
-  const days = Math.round((midnight(fullMoon(n)) - midnight(now)) / DAY);
-
-  // 0 and 1 are full moon, 0.5 is new moon
-  const last = fullMoon(n) > now ? n - 1 : n;
-  const age = (now - fullMoon(last)) / (fullMoon(last + 1) - fullMoon(last));
-  const k = -Math.cos(2 * Math.PI * age);
-  const waxing = age > 0.5;
-  const edge = Number(waxing);
-  const inner = Number((k > 0) !== waxing);
-  document.querySelector('#moon path').setAttribute('d', `M0-1A1 1 0 0 ${edge} 0 1A${Math.abs(k)} 1 0 0 ${inner} 0-1`);
-
-  $('moon-date').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('moon-text').textContent = days === 0 ? 'Full moon tonight' : `Full moon in ${days} day${days === 1 ? '' : 's'}`;
-  $('moon').hidden = false;
-}
-drawMoon();
 
 /* ---------- Background video: skipped for data saver and reduced motion ---------- */
 const bg = $('bg');
@@ -167,7 +132,7 @@ const firstGesture = (e) => {
   removeEventListener('keydown', firstGesture);
   if (bg.paused) playVideo();
   const leaving = e.target.closest?.('a[target=_blank]');
-  if (!sound.contains(e.target) && !leaving && memory.get() !== 'off') setMusic(true);
+  if (!sound.contains(e.target) && !/^m$/i.test(e.key || '') && !leaving && memory.get() !== 'off') setMusic(true);
 };
 addEventListener('click', firstGesture);
 addEventListener('keydown', firstGesture);
