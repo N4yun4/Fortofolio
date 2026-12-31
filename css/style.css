@@ -43,7 +43,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .menu .item { position: relative; display: block; height: .94em; font: italic 400 1em/.94 var(--menu); letter-spacing: .02em; white-space: nowrap; transform: skew(var(--x), var(--y)); animation: item-in .4s var(--ease) both; }
 .menu .item:nth-child(1) { --x: -6deg; --y: 10deg; --w: 6.6em; color: #16cffb; }
 .menu .item:nth-child(2) { --x: -3deg; --y: 5deg; --w: 5.8em; color: #7de6fd; font-size: .93em; margin: .1em .2em 0 0; animation-delay: .08s; }
-.menu .item:nth-child(3) { --x: 0deg; --y: -4deg; --w: 10em; color: #77fefc; font-size: .85em; margin: .08em .1em 0 0; animation-delay: .16s; }
+.menu .item:nth-child(3) { --x: 0deg; --y: -4deg; --w: 5.8em; color: #77fefc; font-size: .97em; margin: .1em 0 0 .15em; animation-delay: .16s; }
 @keyframes item-in { from { opacity: 0; translate: 36px 0; } }
 .menu span { position: relative; z-index: 2; }
 .menu .item.active { z-index: 1; color: #000; }
@@ -78,6 +78,8 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .stat { position: relative; padding-right: 34px; font: italic 400 26px/1 var(--label); letter-spacing: 1px; }
 .stat i { margin-right: 4px; padding: 1px 4px; border: 1px solid; font: 11px/1.4 var(--label); letter-spacing: 1.5px; color: var(--accent); }
 .bar.active .label, .bar.active .stat { color: #111; }
+.label small { white-space: nowrap; }
+@media (max-width: 1000px) { .stat { display: none; } }
 
 /* ---------- About details ---------- */
 .detail { background: rgba(40, 45, 54, .68); }
@@ -120,8 +122,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .name { top: 14px; left: 14px; font-size: min(15vw, 110px); transform: rotate(14deg); }
   .home { justify-content: flex-end; padding-bottom: calc(92px + var(--bottom)); }
   .home::before { content: ""; position: absolute; inset: auto 0 0; height: 260px; background: linear-gradient(transparent, rgba(0, 22, 160, .85) 45%); }
-  .menu { align-self: center; margin: 0; font-size: min(18vw, 150px); }
-  .menu .item:nth-child(3) { font-size: .76em; }
+  .menu { align-self: center; margin: 0; font-size: min(21vw, 170px); }
 
   .list { justify-content: flex-end; padding-bottom: calc(96px + var(--bottom)); }
   .bars { width: 95vw; min-width: 0; max-width: 720px; gap: 9px; }
